@@ -1,98 +1,200 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      <StatusBar style="dark" />
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={styles.greeting}>Good morning 👋</Text>
+
+        <Text style={styles.title}>
+          How can we help you today?
+        </Text>
+
+        <Pressable style={styles.assistantCard}>
+          <View style={styles.assistantContent}>
+            <Text style={styles.assistantLabel}>SANJEEVANI AI</Text>
+
+            <Text style={styles.assistantTitle}>
+              Ask your health assistant
+            </Text>
+
+            <Text style={styles.assistantDescription}>
+              Get simple, reliable health guidance in your language.
+            </Text>
+          </View>
+
+          <Text style={styles.arrow}>→</Text>
+        </Pressable>
+
+        <Text style={styles.sectionTitle}>Quick access</Text>
+
+        <View style={styles.quickAccessRow}>
+          <Pressable style={styles.quickCard}>
+            <Text style={styles.quickIcon}>🩺</Text>
+            <Text style={styles.quickTitle}>Health</Text>
+            <Text style={styles.quickDescription}>
+              Get health guidance
+            </Text>
+          </Pressable>
+
+          <Pressable style={styles.quickCard}>
+            <Text style={styles.quickIcon}>📋</Text>
+            <Text style={styles.quickTitle}>Schemes</Text>
+            <Text style={styles.quickDescription}>
+              Find government schemes
+            </Text>
+          </Pressable>
+        </View>
+
+        <Text style={styles.sectionTitle}>Health today</Text>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>
+            Your health, made simpler.
+          </Text>
+
+          <Text style={styles.infoDescription}>
+            Sanjeevani AI helps you understand health information
+            and find the right resources when you need them.
+          </Text>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: '#F7F8FC',
   },
-  stepContainer: {
-    gap: 8,
+
+  content: {
+    padding: 24,
+    paddingTop: 64,
+    paddingBottom: 40,
+  },
+
+  greeting: {
+    fontSize: 16,
+    color: '#667085',
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  title: {
+    fontSize: 30,
+    fontWeight: '700',
+    color: '#101828',
+    lineHeight: 38,
+    marginBottom: 24,
+  },
+
+  assistantCard: {
+    backgroundColor: '#4F46E5',
+    borderRadius: 24,
+    padding: 24,
+    minHeight: 190,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    marginBottom: 32,
+  },
+
+  assistantContent: {
+    flex: 1,
+    paddingRight: 16,
+  },
+
+  assistantLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+    color: '#C7D2FE',
+    marginBottom: 10,
+  },
+
+  assistantTitle: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    lineHeight: 30,
+    marginBottom: 10,
+  },
+
+  assistantDescription: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: '#E0E7FF',
+  },
+
+  arrow: {
+    fontSize: 28,
+    color: '#FFFFFF',
+  },
+
+  sectionTitle: {
+    fontSize: 19,
+    fontWeight: '700',
+    color: '#101828',
+    marginBottom: 14,
+  },
+
+  quickAccessRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 32,
+  },
+
+  quickCard: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 18,
+    minHeight: 150,
+    borderWidth: 1,
+    borderColor: '#EAECF0',
+  },
+
+  quickIcon: {
+    fontSize: 28,
+    marginBottom: 16,
+  },
+
+  quickTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#101828',
+    marginBottom: 6,
+  },
+
+  quickDescription: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: '#667085',
+  },
+
+  infoCard: {
+    backgroundColor: '#EEF2FF',
+    borderRadius: 20,
+    padding: 20,
+  },
+
+  infoTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#312E81',
+    marginBottom: 8,
+  },
+
+  infoDescription: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: '#4338CA',
   },
 });
