@@ -1,27 +1,47 @@
 import { useState } from 'react';
 import {
+  FlatList,
   Pressable,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+type Message = {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+};
 
 export default function AssistantScreen() {
-    const [messages, setMessages] = useState<string[]>([]);
+    const [messages, setMessages] = useState<Message[]>([]);
     const [question, setQuestion] = useState('');
     const sendMessage = () => {
         if (!question.trim()) {
             return;
         }
 
-        setMessages((currentMessages) => [
-            ...currentMessages,
-            question.trim(),
-        ]);
+        const newMessage: Message = {
+          id: Date.now().toString(),
+          role: 'user',
+          content: question.trim(),
+        };
+
+      const assistantMessage: Message = {
+        id: `${Date.now()}-assistant`,
+        role: 'assistant',
+        content:
+          'I can help you understand general health information. Please tell me more about your symptoms.',
+      };
+
+      setMessages((currentMessages) => [
+        ...currentMessages,
+        newMessage,
+        assistantMessage,
+      ]);
 
         setQuestion('');
-    };
+      };
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Sanjeevani AI</Text>
@@ -29,13 +49,33 @@ export default function AssistantScreen() {
       <Text style={styles.subtitle}>
         Ask a health question in your language.
       </Text>
-      <View style={styles.messagesContainer}>
-  {messages.map((message, index) => (
-    <View key={index} style={styles.messageBubble}>
-      <Text style={styles.messageText}>{message}</Text>
-    </View>
-  ))}
-</View>
+      <FlatList
+        data={messages}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View
+            style={[
+              styles.messageBubble,
+              item.role === 'user'
+                ? styles.userBubble
+                : styles.assistantBubble,
+            ]}
+          >
+            <Text
+              style={[
+                styles.messageText,
+                item.role === 'user'
+                  ? styles.userText
+                  : styles.assistantText,
+              ]}
+            >
+              {item.content}
+            </Text>
+          </View>
+        )}
+        style={styles.messagesList}
+        contentContainerStyle={styles.messagesContainer}
+      />
     
 
 <View style={styles.inputContainer}>
@@ -107,13 +147,15 @@ sendButtonText: {
     fontSize: 16,
     color: '#101828',
   },
+  messagesList: {
+    flex: 1,
+  },
+
   messagesContainer: {
-  marginBottom: 20,
-},
+    paddingVertical: 12,
+  },
 
 messageBubble: {
-  alignSelf: 'flex-end',
-  backgroundColor: '#4F46E5',
   borderRadius: 16,
   paddingHorizontal: 16,
   paddingVertical: 12,
@@ -121,9 +163,28 @@ messageBubble: {
   maxWidth: '85%',
 },
 
+userBubble: {
+  alignSelf: 'flex-end',
+  backgroundColor: '#4F46E5',
+},
+
+assistantBubble: {
+  alignSelf: 'flex-start',
+  backgroundColor: '#FFFFFF',
+  borderWidth: 1,
+  borderColor: '#EAECF0',
+},
+
 messageText: {
-  color: '#FFFFFF',
   fontSize: 15,
   lineHeight: 21,
+},
+
+userText: {
+  color: '#FFFFFF',
+},
+
+assistantText: {
+  color: '#101828',
 },
 });
